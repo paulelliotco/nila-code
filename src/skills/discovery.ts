@@ -84,11 +84,10 @@ export function discoverSkills(basePath: string): Skill[] {
     try {
       const skill = loadSkill(dirPath);
       skills.push(skill);
-    } catch (error) {
+    } catch {
       continue;
     }
   }
 
   return skills;
 }
-

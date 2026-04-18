@@ -43,7 +43,7 @@ export function discoverCommands(basePath: string): Command[] {
       try {
         const command = loadCommand(filePath);
         commands.push(command);
-      } catch (error) {
+      } catch {
         continue;
       }
     }
@@ -51,4 +51,3 @@ export function discoverCommands(basePath: string): Command[] {
 
   return commands;
 }
-

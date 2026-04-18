@@ -62,7 +62,8 @@ export function createFileStorage(
   options?: StorageOptions
 ): StateStorage {
   return {
-    getItem: (_name: string): string | null => {
+    getItem: (name: string): string | null => {
+      void name;
       const runId = getRunId();
       if (!runId) return null;
       const sessionPath = getSessionFilePath(runId, options?.baseDir);
@@ -73,7 +74,8 @@ export function createFileStorage(
         return null;
       }
     },
-    setItem: (_name: string, value: string): void => {
+    setItem: (name: string, value: string): void => {
+      void name;
       const runId = getRunId();
       if (!runId) return;
       const runDir = ensureRunDir(runId, options?.baseDir);
@@ -82,7 +84,8 @@ export function createFileStorage(
       writeFileSync(tempPath, value, 'utf-8');
       renameSync(tempPath, finalPath);
     },
-    removeItem: (_name: string): void => {
+    removeItem: (name: string): void => {
+      void name;
       const runId = getRunId();
       if (!runId) return;
       const sessionPath = getSessionFilePath(runId, options?.baseDir);
@@ -90,7 +93,9 @@ export function createFileStorage(
         if (existsSync(sessionPath)) {
           unlinkSync(sessionPath);
         }
-      } catch {}
+      } catch {
+        return;
+      }
     },
   };
 }
@@ -165,7 +170,7 @@ export function createSessionStore(options?: CreateSessionStoreOptions) {
 
   if (enablePersist && storage) {
     return createStore<SessionState>()(
-      persist(storeCreator, {
+      persist<SessionState, [], [], PersistedSessionState>(storeCreator, {
         name: 'session',
         storage: {
           getItem: async (name) => {

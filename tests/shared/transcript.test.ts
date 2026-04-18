@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'bun:test';
+import type { Message } from '../../src/agent/types';
 import { MessageRole, ToolCallStatus } from '../../src/shared/types';
 import { deriveTranscript, splitForToolCalls } from '../../src/shared/transcript';
 
@@ -67,7 +68,7 @@ describe('splitForToolCalls', () => {
 
 describe('deriveTranscript', () => {
   it('extracts user and assistant text messages', () => {
-    const conversation = [
+    const conversation: Message[] = [
       { role: 'user' as const, content: 'question' },
       { role: 'assistant' as const, content: 'answer' },
     ];
@@ -82,7 +83,7 @@ describe('deriveTranscript', () => {
   });
 
   it('derives tool calls with results from the latest turn', () => {
-    const conversation = [
+    const conversation: Message[] = [
       { role: 'user' as const, content: 'question' },
       {
         role: 'assistant' as const,
@@ -113,7 +114,7 @@ describe('deriveTranscript', () => {
   });
 
   it('marks tool calls without results as running', () => {
-    const conversation = [
+    const conversation: Message[] = [
       { role: 'user' as const, content: 'question' },
       {
         role: 'assistant' as const,
@@ -133,7 +134,7 @@ describe('deriveTranscript', () => {
   });
 
   it('marks error tool calls from error results', () => {
-    const conversation = [
+    const conversation: Message[] = [
       { role: 'user' as const, content: 'question' },
       {
         role: 'assistant' as const,
