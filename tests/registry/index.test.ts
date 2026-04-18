@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Command } from '../../src/commands/types';
 import type { Skill } from '../../src/skills/types';
-import type { Registry, RegistryEntry } from '../../src/registry/types';
+import type { Registry } from '../../src/registry/types';
 import { buildRegistry, saveRegistry, loadRegistry, isRegistryStale } from '../../src/registry/index';
 
 describe('buildRegistry', () => {
@@ -319,4 +319,3 @@ describe('isRegistryStale', () => {
     expect(result).toBe(true);
   });
 });
-

@@ -49,6 +49,8 @@ export function loadRegistry(cachePath: string): Registry | null {
 }
 
 export function isRegistryStale(registry: Registry, basePath: string): boolean {
+  void basePath;
+
   for (const entry of registry.entries) {
     if (!existsSync(entry.path)) {
       return true;
@@ -66,4 +68,3 @@ export function isRegistryStale(registry: Registry, basePath: string): boolean {
 
   return false;
 }
-
